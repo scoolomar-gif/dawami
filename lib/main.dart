@@ -121,7 +121,16 @@ class _HomeShellState extends State<HomeShell> {
       builder:(ctx)=>StatefulBuilder(builder:(ctx,setModal)=>Padding(
         padding:EdgeInsets.fromLTRB(20,20,20,MediaQuery.of(ctx).viewInsets.bottom+24),
         child:SingleChildScrollView(child:Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[
-          Center(child(Container(width:42,height:4,decoration:BoxDecoration(color:muted.withOpacity(.4),borderRadius:BorderRadius.circular(9))))),
+          Center(
+  child: Container(
+    width: 42,
+    height: 4,
+    decoration: BoxDecoration(
+      color: muted.withOpacity(.4),
+      borderRadius: BorderRadius.circular(9),
+    ),
+  ),
+),
           const SizedBox(height:20),Text(old==null?'مهمة جديدة':'تعديل المهمة',style:const TextStyle(fontSize:22,fontWeight:FontWeight.bold)),
           const SizedBox(height:18),TextField(controller:title,decoration:const InputDecoration(labelText:'عنوان المهمة',hintText:'وش المطلوب إنجازه؟')),
           const SizedBox(height:12),TextField(controller:note,maxLines:3,decoration:const InputDecoration(labelText:'التفاصيل',hintText:'ملاحظات إضافية')),
