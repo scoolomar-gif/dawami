@@ -28,7 +28,32 @@ jobs:
 
       - name: Generate Android project
         run: flutter create . --platforms=android
-
+      - name: Disable crashing Android Lint check
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          if not p.exists():
+              p = Path("android/app/build.gradle.kts")
+              if p.exists():
+                  s = p.read_text()
+                  s = s.replace(
+                      "android {",
+                      'android {\n    lint {\n        disable += "EasterEgg"\n    }',
+                      1
+                  )
+                  p.write_text(s)
+              else:
+                  raise SystemExit("Android Gradle file not found")
+          else:
+              s = p.read_text()
+              s = s.replace(
+                  "android {",
+                  'android {\n    lint {\n        disable "EasterEgg"\n    }',
+                  1
+              )
+              p.write_text(s)
+          PY
       - name: Remove unnecessary NDK requirement
         run: sed -i '/ndkVersion = flutter.ndkVersion/d' android/app/build.gradle.kts
 
